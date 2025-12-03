@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment | VisitWorld</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Payment form specific styles */
+.mock-card-payment {
+  background: var(--card);
+  color: var(--primary);
+  padding: 25px;
+  border-radius: 12px;
+  max-width: 450px;
+  width: 100%;
+  margin: 60px auto;
+  box-shadow: var(--shadow);
+}
+
+.mock-card-payment h2 {
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.mock-card-payment label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+.mock-card-payment input,
+.mock-card-payment select,
+.mock-card-payment button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.mock-card-payment button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.mock-card-payment button:hover {
+  background: var(--accent-dark);
+}
+
+.price-display {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+</style>
+</head>
+<body>
+
+<div class="mock-card-payment">
+  <h2>💳 Payment</h2>
+  <div id="priceDisplay" class="price-display">Loading package...</div>
+
+  <form id="paymentForm">
+    <label>Card Type</label>
+    <select id="cardType" required>
+      <option value="">— Select Card Type —</option>
+      <option value="credit">Credit Card</option>
+      <option value="debit">Debit Card</option>
+    </select>
+
+    <label>Name on Card</label>
+    <input type="text" id="cardName" placeholder="Enter name as on card" required>
+
+    <label>Card Number</label>
+    <input type="text" id="cardNumber" maxlength="16" placeholder="1234 5678 9012 3456" required>
+
+    <label>Expiry Date</label>
+    <input type="month" id="expiryDate" required>
+
+    <label>CVV</label>
+    <input type="password" id="cvv" maxlength="3" placeholder="***" required>
+
+    <button type="submit">Pay Now</button>
+  </form>
+</div>
+
+<script>
+// ================== PAYMENT LOGIC ================== //
+const priceDisplay = document.getElementById('priceDisplay');
+const form = document.getElementById('paymentForm');
+
+const bookingData = localStorage.getItem('bookingData');
+
+if (bookingData) {
+  const booking = JSON.parse(bookingData);
+
+  // Display package info if exists
+  if (booking.packageName && booking.packagePrice) {
+    const priceValue = Number(booking.packagePrice.replace(/[^0-9.]/g, ""));
+    const travelers = booking.travelers ? Number(booking.travelers) : 1;
+    const total = priceValue * travelers;
+
+    priceDisplay.textContent = `${booking.packageName} (${booking.packageCity || "Destination"}) — ${booking.packagePrice} × ${travelers} = ₹${total}`;
+  } else {
+    priceDisplay.textContent = ""; // remove any message if package info is missing
+  }
+}
+
+// Payment submission
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const paymentInfo = {
+    cardType: document.getElementById('cardType').value,
+    cardName: document.getElementById('cardName').value,
+    cardNumber: document.getElementById('cardNumber').value,
+    expiry: document.getElementById('expiryDate').value,
+    cvv: document.getElementById('cvv').value
+  };
+
+  if (!paymentInfo.cardType || !paymentInfo.cardName || !paymentInfo.cardNumber || !paymentInfo.expiry || !paymentInfo.cvv) {
+    alert("⚠️ Please fill all payment details.");
+    return;
+  }
+
+  alert(`✅ Payment Successful!\nYour booking for ${bookingData ? JSON.parse(bookingData).packageName : "your trip"} is confirmed.`);
+
+  localStorage.removeItem('bookingData');
+  window.location.href = "contact.html";
+});
+</script>
+
+
+</body>
+</html>

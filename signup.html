@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup | VisitWorld</title>
+<style>
+/* --- General Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* --- Body with background image --- */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover; /* Replace 'background.jpg' with your image path */
+}
+
+/* --- Form Container --- */
+.login-container {
+  background: rgba(255, 255, 255, 0.95); /* Slightly transparent white for readability */
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  width: 350px;
+  text-align: center;
+}
+
+.login-container h2 {
+  color: #3063a5;
+  margin-bottom: 25px;
+  font-size: 26px;
+}
+
+.login-container form input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.login-container form input:focus {
+  border-color: #3063a5;
+  outline: none;
+  box-shadow: 0 0 5px rgba(48, 99, 165, 0.5);
+}
+
+.login-container button {
+  width: 100%;
+  padding: 12px 15px;
+  margin-top: 15px;
+  background: #FF6B6B;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-container button:hover {
+  background: #FFD700;
+  color: #000;
+}
+
+.login-container p {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.login-container a {
+  color: #3063a5;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.login-container a:hover {
+  text-decoration: underline;
+}
+
+#signupError {
+  margin-top: 10px;
+  font-size: 14px;
+  color: red;
+}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <h2>Signup</h2>
+  <form id="signupForm">
+    <input type="text" id="newUsername" placeholder="Username" required><br>
+    <input type="password" id="newPassword" placeholder="Password" required><br>
+    <button type="submit">Signup</button>
+  </form>
+  <p id="signupError"></p>
+  <p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+
+<script>
+document.getElementById('signupForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const username = document.getElementById('newUsername').value.trim();
+  const password = document.getElementById('newPassword').value.trim();
+
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  if(users.find(u => u.username === username)){
+    document.getElementById('signupError').innerText = "Username already exists!";
+    return;
+  }
+
+  users.push({username, password});
+  localStorage.setItem('users', JSON.stringify(users));
+
+  alert("Signup successful! Please login.");
+  window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>

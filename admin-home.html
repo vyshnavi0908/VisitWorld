@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisitWorld Admin Dashboard</title>
+<style>
+:root {
+  --bg: #dfe2e7;
+  --card: #fff;
+  --accent: #ff7a45;
+  --primary: #0f4c81;
+  --muted: #6b7280;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--primary);
+}
+
+nav {
+  background: #0f4c81; /* dark blue */
+  box-shadow: var(--shadow);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+nav h1 {
+  color: #fff;
+}
+
+
+nav button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav button:hover {
+  background: #e15f2a;
+}
+
+.container {
+  display: flex;
+  margin: 20px;
+  gap: 20px;
+}
+
+.sidebar {
+  width: 230px;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 15px;
+  height: calc(100vh - 100px);
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 10px 0;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.sidebar li:hover,
+.sidebar li.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.content {
+  flex: 1;
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: var(--primary);
+  color: #fff;
+}
+
+button.action {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 2px;
+}
+
+button.action:hover {
+  background: #e15f2a;
+}
+
+.add-btn {
+  background: var(--primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.add-btn:hover { background: #164f7a; }
+
+form input, form select {
+  padding: 8px;
+  margin: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>VisitWorld Admin</h1>
+  <button onclick="logout()">Logout</button>
+</nav>
+
+<div class="container">
+  <div class="sidebar">
+    <h2>Dashboard</h2>
+    <ul>
+      <li class="active" onclick="showSection('users')">Manage Users</li>
+      <li onclick="showSection('packages')">Manage Packages</li>
+      <li onclick="showSection('bookings')">Manage Bookings</li>
+      <li onclick="showSection('payments')">Manage Payments</li>
+    </ul>
+  </div>
+
+  <div class="content" id="content">
+    <!-- Dynamic admin sections will appear here -->
+  </div>
+</div>
+
+<script>
+// ---- Logout ----
+function logout() {
+  alert("Logged out successfully!");
+  window.location.href = "login.html";
+}
+
+// ---- Utility: LocalStorage ----
+function saveData(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+function loadData(key) {
+  return JSON.parse(localStorage.getItem(key)) || [];
+}
+
+// ---- Admin Sections ----
+const content = document.getElementById('content');
+const sections = {
+  users: { key: 'users', fields: ['Name', 'Email', 'Phone', 'Role', 'Status', 'Date Joined'] },
+  packages: { key: 'packages', fields: ['Package Name', 'Location', 'Price', 'Duration'] },
+  bookings: { key: 'bookings', fields: ['User', 'Package', 'Date', 'Status'] },
+  payments: { key: 'payments', fields: ['User', 'Amount', 'Date', 'Method', 'Status'] }
+};
+
+// ---- Render Section ----
+function showSection(section) {
+  document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
+  event.target.classList.add('active');
+  const { key, fields } = sections[section];
+  const data = loadData(key);
+
+  content.innerHTML = `
+    <h2>${section.replace(/^./, str => str.toUpperCase())}</h2>
+    <button class="add-btn" onclick="addItem('${section}')">+ Add New</button>
+    <table>
+      <thead><tr>${fields.map(f => `<th>${f}</th>`).join('')}<th>Actions</th></tr></thead>
+      <tbody>${data.map((item, i) =>
+        `<tr>${fields.map(f => `<td>${item[f]||''}</td>`).join('')}`
+        + `<td>
+          <button class='action' onclick="editItem('${section}', ${i})">Edit</button>
+          <button class='action' onclick="deleteItem('${section}', ${i})">Delete</button>
+        </td></tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// ---- Add / Edit / Delete ----
+function addItem(section) {
+  const { key, fields } = sections[section];
+  const values = {};
+  const formHtml = fields.map(f => `<input placeholder="${f}" id="f_${f}" required>`);
+  content.innerHTML = `
+    <h2>Add ${section}</h2>
+    <form id="form">${formHtml.join('')}<button type="submit" class="add-btn">Save</button></form>
+  `;
+  document.getElementById('form').onsubmit = e => {
+    e.preventDefault();
+    fields.forEach(f => values[f] = document.getElementById(`f_${f}`).value);
+    const data = loadData(key);
+    data.push(values);
+    saveData(key, data);
+    showSection(section);
+  };
+}
+
+function editItem(section, index) {
+  const { key, fields } = sections[section];
+  const data = loadData(key);
+  const item = data[index];
+  const formHtml = fields.map(f => `<input id="f_${f}" value="${item[f]||''}" required>`);
+  content.innerHTML = `
+    <h2>Edit ${section}</h2>
+    <form id="form">${formHtml.join('')}<button type="submit" class="add-btn">Update</button></form>
+  `;
+  document.getElementById('form').onsubmit = e => {
+    e.preventDefault();
+    fields.forEach(f => item[f] = document.getElementById(`f_${f}`).value);
+    data[index] = item;
+    saveData(key, data);
+    showSection(section);
+  };
+}
+
+function deleteItem(section, index) {
+  if (!confirm("Delete this record?")) return;
+  const { key } = sections[section];
+  const data = loadData(key);
+  data.splice(index, 1);
+  saveData(key, data);
+  showSection(section);
+}
+
+// ---- Default ----
+showSection('users');
+</script>
+</body>
+</html>

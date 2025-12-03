@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | VisitWorld</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-background">
+    <div class="login-box">
+      <h1 class="login-logo">VisitWorld</h1>
+      <form id="loginForm">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <select id="role">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button type="submit">Login</button>
+      </form>
+      <p id="error" style="color:red;"></p>
+      <p id="signupText"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const roleSelect = document.getElementById('role');
+    const signupText = document.getElementById('signupText');
+
+    function updateSignupLink(){
+      if(roleSelect.value === 'admin'){
+        signupText.innerHTML = "";
+      } else {
+        signupText.innerHTML = 'Don\'t have an account? <a href="signup.html">Signup</a>';
+      }
+    }
+
+    updateSignupLink();
+    roleSelect.addEventListener('change', updateSignupLink);
+  </script>
+</body>
+</html>

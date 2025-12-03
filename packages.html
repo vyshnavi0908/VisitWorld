@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packages</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="logo">VisitWorld</div>
+  <div class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="packages.html">Packages</a>
+    <a href="booking.html">Booking</a>
+    <a href="contact.html">Contact</a>
+    <a href="login.html" id="logoutBtn">Logout</a>
+
+  </div>
+</nav>
+
+<section id="packages">
+  <h2>Packages</h2>
+  <p class="lead">Click a city to view available packages</p>
+  <div class="searchbar"><input id="searchInput" type="text" placeholder="Search city..."></div>
+  <div class="grid" id="citiesContainer"></div>
+</section>
+
+<!-- Modal -->
+<div id="packageModal" class="modal">
+  <div class="modal-panel">
+    <button class="close" onclick="closeModal()">✕</button>
+    <h2 id="modalCity"></h2>
+    <div id="modalPackages"></div>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 VisitWorld. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
